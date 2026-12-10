@@ -1,6 +1,7 @@
-from datetime import date
 from django import forms
+from django.utils import timezone
 from .models import Encargo
+
 
 class EncargoForm(forms.ModelForm):
     class Meta:
@@ -10,11 +11,17 @@ class EncargoForm(forms.ModelForm):
             'nombre_cliente': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Tu nombre completo'}),
             'correo_cliente': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'correo@ejemplo.cl'}),
             'fecha_retiro': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
-            'cantidad_unidades': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
+            'cantidad_unidades': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 3}),
         }
 
     def clean_fecha_retiro(self):
         fecha = self.cleaned_data['fecha_retiro']
-        if fecha <= date.today():
-            raise forms.ValidationError("La fecha de retiro debe ser a partir de mañana.")
+        if fecha < timezone.localdate():
+            raise forms.ValidationError('La fecha de retiro no puede ser anterior a hoy.')
         return fecha
+
+    def clean_cantidad_unidades(self):
+        cantidad = self.cleaned_data['cantidad_unidades']
+        if cantidad < 1 or cantidad > 3:
+            raise forms.ValidationError('La cantidad debe estar entre 1 y 3.')
+        return cantidad
