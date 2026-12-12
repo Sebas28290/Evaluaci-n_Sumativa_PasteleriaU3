@@ -1,7 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from catalogo.models import Producto, Linea, Encargo
 from django.shortcuts import render, get_object_or_404, redirect
-from catalogo.forms import EncargoForm
+from catalogo.forms import EncargoForm, RegistroForm
+from django.contrib.auth import login
+from django.shortcuts import render
 
 # Create your views here.
 
@@ -57,3 +59,15 @@ def detalle_producto(request, pk):
 def comprobante_encargo(request, codigo):
     encargo = get_object_or_404(Encargo, codigo=codigo)
     return render(request, 'catalogo/comprobante.html', {'encargo': encargo})
+
+
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect('/')
+    else:
+        form = RegistroForm()
+    return render(request, 'registration/registro.html', {'form': form})
