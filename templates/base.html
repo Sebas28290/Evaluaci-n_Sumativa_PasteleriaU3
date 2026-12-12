@@ -22,7 +22,18 @@
                 <div class="container">
                     <a class="navbar-brand fw-bold" href="{% url 'catalogo' %}">Pastelería Artesanal</a>
                     <div class="ms-auto">
+                        {% if user.is_authenticated %}
+                            <span class="text-white small ms-2">Hola, {{ user.first_name|default:user.username }}</span>
+                            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-light btn-sm ms-2">Salir</button>
+                            </form>
+                        {% else %}
+                            <a class="btn btn-outline-light btn-sm ms-2" href="{% url 'login' %}">Entrar</a>
+                            <a class="btn btn-outline-light btn-sm ms-2" href="{% url 'registro' %}">Registrarse</a>
+                        {% endif %}
                         <a class="btn btn-outline-light btn-sm" href="{% url 'catalogo' %}">Catálogo</a>
+                        
                         <a class="btn btn-warning btn-sm ms-2" href="/admin/">Administración</a>
                     </div>
                 </div>
