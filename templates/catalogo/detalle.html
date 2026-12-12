@@ -32,11 +32,6 @@
                 <hr>
                 <h5 class="mb-3">Realizar encargo</h5>
 
-                {% if encargo_creado %}
-                <div class="alert alert-success">
-                    Encargo registrado correctamente. Código: <strong>{{ encargo_creado.codigo }}</strong>
-                </div>
-                {% endif %}
                 {% if producto.stock > 0 %}
                 <form method="post" novalidate>
                     {% csrf_token %}
@@ -87,7 +82,7 @@
                 {% endif %}
 
                     
-                </form>
+         
             </div>
         </div>
     </div>

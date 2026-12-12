@@ -27,16 +27,16 @@ def inicio_catalogo(request):
 
 def detalle_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk, disponible=True)
-    
-    encargo_creado = None
     error_stock = None
 
     if request.method == 'POST':
         form = EncargoForm(request.POST)
-        if form.is_valid():
+        if producto.stock <= 0:
+            error_stock = 'Producto agotado por hoy.'
+        elif form.is_valid():
             encargo = form.save(commit=False)
             if encargo.cantidad_unidades > producto.stock:
-                error_stock = f"Solo quedan {producto.stock} unidades disponibles"
+                error_stock = f'Solo quedan {producto.stock} unidades disponibles'
             else:
                 encargo.producto = producto
                 encargo.save()
@@ -49,10 +49,8 @@ def detalle_producto(request, pk):
     contexto = {
         'producto': producto,
         'form': form,
-        'encargo_creado': encargo_creado,
         'error_stock': error_stock,
     }
-
     return render(request, 'catalogo/detalle.html', contexto)
 
 
