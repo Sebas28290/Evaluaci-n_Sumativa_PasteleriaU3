@@ -4,7 +4,6 @@ from django.shortcuts import render, get_object_or_404, redirect
 from catalogo.forms import EncargoForm, RegistroForm
 
 from django.contrib.auth import login
-from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
@@ -63,9 +62,16 @@ def detalle_producto(request, pk):
     return render(request, 'catalogo/detalle.html', contexto)
 
 
+@login_required
 def comprobante_encargo(request, codigo):
-    encargo = get_object_or_404(Encargo, codigo=codigo)
+    encargo = get_object_or_404(Encargo, codigo=codigo, usuario=request.user)
     return render(request, 'catalogo/comprobante.html', {'encargo': encargo})
+
+
+@login_required
+def mis_encargos(request):
+    encargos = Encargo.objects.filter(usuario=request.user).order_by('-fecha_hora_encargo')
+    return render(request, 'catalogo/mis_encargos.html', {'encargos': encargos})
 
 
 def registro(request):

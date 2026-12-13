@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Mis encargos</h1>
+{% if encargos %}
+<table class="table table-bordered bg-white">
+  <tr>
+    <th>Código</th><th>Producto</th><th>Cantidad</th>
+    <th>Fecha de retiro</th><th>Total</th>
+  </tr>
+  {% for e in encargos %}
+  <tr>
+    <td><a href="{% url 'comprobante_encargo' e.codigo %}">{{ e.codigo }}</a></td>
+    <td>{{ e.producto.nombre }}</td>
+    <td>{{ e.cantidad_unidades }}</td>
+    <td>{{ e.fecha_retiro }}</td>
+    <td>{{ e.formato_chilenototal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Aún no tienes encargos.</p>
+{% endif %}
+{% endblock %}
