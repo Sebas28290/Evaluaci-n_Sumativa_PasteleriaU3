@@ -7,10 +7,8 @@ from django.contrib.auth.models import User
 class EncargoForm(forms.ModelForm):
     class Meta:
         model = Encargo
-        fields = ['nombre_cliente', 'correo_cliente', 'fecha_retiro', 'cantidad_unidades']
+        fields = ['fecha_retiro', 'cantidad_unidades']
         widgets = {
-            'nombre_cliente': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Tu nombre completo'}),
-            'correo_cliente': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'correo@ejemplo.cl'}),
             'fecha_retiro': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
             'cantidad_unidades': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 3}),
         }

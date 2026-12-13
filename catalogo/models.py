@@ -1,5 +1,7 @@
 from django.db import models
 import uuid
+from django.contrib.auth.models import User
+
 # Create your models here.
 
 def generar_codigo():
@@ -29,6 +31,7 @@ class Producto (models.Model):
 
 class Encargo (models.Model):
     producto = models.ForeignKey (Producto, on_delete=models.CASCADE)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
     nombre_cliente = models.CharField (max_length=80)
     correo_cliente = models.EmailField ()
     fecha_retiro = models.DateField ()

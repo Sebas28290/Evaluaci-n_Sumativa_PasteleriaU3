@@ -2,8 +2,10 @@ from django.shortcuts import render, redirect
 from catalogo.models import Producto, Linea, Encargo
 from django.shortcuts import render, get_object_or_404, redirect
 from catalogo.forms import EncargoForm, RegistroForm
+
 from django.contrib.auth import login
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -32,6 +34,8 @@ def detalle_producto(request, pk):
     error_stock = None
 
     if request.method == 'POST':
+        if not request.user.is_authenticated:                      
+            return redirect('/login/?next=' + request.path)        
         form = EncargoForm(request.POST)
         if producto.stock <= 0:
             error_stock = 'Producto agotado por hoy.'
@@ -41,6 +45,9 @@ def detalle_producto(request, pk):
                 error_stock = f'Solo quedan {producto.stock} unidades disponibles'
             else:
                 encargo.producto = producto
+                encargo.usuario = request.user                    
+                encargo.nombre_cliente = request.user.first_name or request.user.username   # NUEVO
+                encargo.correo_cliente = request.user.email        
                 encargo.save()
                 producto.stock -= encargo.cantidad_unidades
                 producto.save()

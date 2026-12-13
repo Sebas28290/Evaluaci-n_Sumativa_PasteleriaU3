@@ -33,56 +33,44 @@
                 <h5 class="mb-3">Realizar encargo</h5>
 
                 {% if producto.stock > 0 %}
-                <form method="post" novalidate>
-                    {% csrf_token %}
-
-                    <div class="mb-3">
-                        <label class="form-label">Nombre completo</label>
-                        {{ form.nombre_cliente }}
-                        {% for error in form.nombre_cliente.errors %}
-                        <div class="text-danger small mt-1">{{ error }}</div>
-                        {% endfor %}
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Correo electrónico</label>
-                        {{ form.correo_cliente }}
-                        {% for error in form.correo_cliente.errors %}
-                        <div class="text-danger small mt-1">{{ error }}</div>
-                        {% endfor %}
-                    </div>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Fecha de retiro</label>
-                            {{ form.fecha_retiro }}
-                            {% for error in form.fecha_retiro.errors %}
-                            <div class="text-danger small mt-1">{{ error }}</div>
-                            {% endfor %}
+                    {% if user.is_authenticated %}
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <p class="text-muted small">Encargo a nombre de
+                            <strong>{{ user.first_name|default:user.username }}</strong> ({{ user.email }})</p>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha de retiro</label>
+                                {{ form.fecha_retiro }}
+                                {% for error in form.fecha_retiro.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Cantidad de unidades</label>
+                                {{ form.cantidad_unidades }}
+                                {% if error_stock %}
+                                <div class="text-danger small mt-1">{{ error_stock }}</div>
+                                {% endif %}
+                                {% for error in form.cantidad_unidades.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Cantidad de unidades</label>
-                            {{ form.cantidad_unidades }}
-                            {% if error_stock %}
-                            <div class="text-danger small mt-1">{{ error_stock }}</div>
-                            {% endif %}
-                            {% for error in form.cantidad_unidades.errors %}
-                            <div class="text-danger small mt-1">{{ error }}</div>
-                            {% endfor %}
-                        </div>
+                        <button type="submit" class="btn btn-success w-100">Confirmar encargo</button>
+                    </form>
+                    {% else %}
+                    <div class="alert alert-info">
+                        Para hacer un encargo debes
+                        <a href="{% url 'login' %}?next={{ request.path }}">iniciar sesión</a>
+                        o <a href="{% url 'registro' %}">registrarte</a>.
                     </div>
-
-                    <button type="submit" class="btn btn-success w-100">Confirmar encargo</button>
-                </form>
-                
+                    {% endif %}
                 {% else %}
                 <div class="alert alert-warning">
                     <strong>Producto agotado por hoy.</strong> No hay unidades disponibles para encargar.
                 </div>
                 {% endif %}
-
-                    
-         
             </div>
         </div>
     </div>
