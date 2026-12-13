@@ -14,4 +14,11 @@ class ProductoViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
-        return Producto.objects.filter(disponible=True).order_by('id')
+        productos = Producto.objects.filter(disponible=True).order_by('id')
+        linea = self.request.query_params.get('linea')
+        buscar = self.request.query_params.get('buscar')
+        if linea:
+            productos = productos.filter(linea_id=linea)
+        if buscar:
+            productos = productos.filter(nombre__icontains=buscar)
+        return productos
