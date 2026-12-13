@@ -35,9 +35,9 @@ class ProductoAdmin(admin.ModelAdmin):
 
 @admin.register(Encargo)
 class EncargoAdmin(admin.ModelAdmin):
-    list_display = ['codigo', 'producto', 'nombre_cliente', 'cantidad_unidades',
+    list_display = ['codigo', 'usuario', 'producto', 'nombre_cliente', 'cantidad_unidades',
                     'fecha_retiro', 'total_chileno']
-    list_filter = ['producto', 'fecha_retiro']
+    list_filter = ['producto', 'fecha_retiro', 'usuario']
     search_fields = ['nombre_cliente', 'correo_cliente']
 
     @admin.display(description='Total')
