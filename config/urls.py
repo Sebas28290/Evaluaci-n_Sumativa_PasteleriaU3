@@ -20,15 +20,21 @@ from django.conf.urls.static import static
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from catalogo.api import LineaViewSet, ProductoViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
 
 router = DefaultRouter()
 router.register('lineas', LineaViewSet)
 router.register('productos', ProductoViewSet, basename='producto')
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalogo.urls')),
+
     path('api/', include(router.urls)),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtener'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_renovar')
 ]
 
 
