@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import Linea, Producto, Encargo
-
+from django.utils import timezone
 
 class LineaSerializer(serializers.ModelSerializer):
     class Meta:
@@ -39,3 +39,24 @@ class EncargoSerializer(serializers.ModelSerializer):
                   'cantidad_unidades', 'fecha_hora_encargo']
         read_only_fields = ['codigo', 'nombre_cliente', 'correo_cliente',
                             'fecha_hora_encargo']
+
+    def validate_cantidad_unidades(self, value):
+        if value < 1 or value > 3:
+            raise serializers.ValidationError('La cantidad debe estar entre 1 y 3.')
+        return value
+
+    def validate_fecha_retiro(self, value):
+        if value < timezone.localdate():
+            raise serializers.ValidationError('La fecha de retiro no puede ser anterior a hoy.')
+        return value
+
+    def validate(self, datos):
+        producto = datos['producto']
+        cantidad = datos['cantidad_unidades']
+        if not producto.disponible:
+            raise serializers.ValidationError('El producto no está disponible.')
+        if producto.stock <= 0:
+            raise serializers.ValidationError('El producto está agotado.')
+        if cantidad > producto.stock:
+            raise serializers.ValidationError('No hay stock suficiente.')
+        return datos
