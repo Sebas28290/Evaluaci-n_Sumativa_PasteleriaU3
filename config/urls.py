@@ -19,13 +19,14 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from catalogo.api import LineaViewSet, ProductoViewSet
+from catalogo.api import LineaViewSet, ProductoViewSet, EncargoViewSet
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 
 router = DefaultRouter()
 router.register('lineas', LineaViewSet)
 router.register('productos', ProductoViewSet, basename='producto')
+router.register('encargos', EncargoViewSet, basename='encargo')
 
 
 urlpatterns = [

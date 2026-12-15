@@ -1,6 +1,6 @@
-from rest_framework import viewsets, permissions
-from .models import Linea, Producto
-from .serializers import LineaSerializer, ProductoSerializer
+from rest_framework import viewsets, permissions, mixins
+from catalogo.models import Linea, Producto, Encargo
+from catalogo.serializers import LineaSerializer, ProductoSerializer, EncargoSerializer
 
 
 class LineaViewSet(viewsets.ReadOnlyModelViewSet):
@@ -22,3 +22,13 @@ class ProductoViewSet(viewsets.ReadOnlyModelViewSet):
         if buscar:
             productos = productos.filter(nombre__icontains=buscar)
         return productos
+
+
+class EncargoViewSet(mixins.ListModelMixin,
+                     mixins.RetrieveModelMixin,
+                     viewsets.GenericViewSet):
+    serializer_class = EncargoSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return Encargo.objects.filter(usuario=self.request.user).order_by('-fecha_hora_encargo')
