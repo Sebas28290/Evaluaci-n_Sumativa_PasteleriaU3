@@ -1,26 +1,102 @@
-- Pasos para instalar el Proyecto Dia jueves 12/11/2026
+# Pasos para instalar el Repositorio (Unidad 4: Taller Final Evaluación Sumativa TI3041)
 
-- Si es necesario entrar a un disco de respaldo entrar a
-t:
 
-- Luego clonar el repositorio
-git clone [enlace]
+La url pública utilizando el servidor gratuito de PythonAnywhere:
+https://sebas28290.pythonanywhere.com
 
-- Entrar al proyecto con el nombre de la carpeta clonada anteriormente
-cd [nombre archivo clonado]
 
-- Instalar el entorno virtual
-Python -m venv .venv
+# Integrantes: 
 
-- Si da error activar el repositorio introducir este comando para tener
-los permisos necesarios.
+- Sebastián Brito López
+
+
+# Como se ejecuta de manera local.
+
+    - Clonar carpeta del repositorio:
+git clone https://github.com/Sebas28290/Evaluaci-n_Sumativa_PasteleriaU3.git
+
+    - Entrar a la carpeta recién clonada, con su nombre:
+cd Evaluaci-n_Sumativa_PasteleriaU3
+
+    -Instalar el entorno virtual:
+python -m venv .venv
+
+    -Si da error activar el repositorio introducir este comando para tener
+    los permisos necesarios:
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
 
-- Entrar al entorno o activarlo.
-.venv/Scripts/actívate
+
+    - Entrar al entorno o activarlo.
+.venv\Scripts\activate
 
 - Instalar los requerimientos.
+    - Instalar los requerimientos.
 pip install -r requirements.txt
 
-- Y correr el servidor como prueba.
+    - Correr el servidor local como prueba.
 python manage.py runserver
+
+- Sitio: http://127.0.0.1:8000/
+- Panel de Admin: http://127.0.0.1:8000/admin/
+
+# Usuarios de prueba (contraseña: Inacap.2026)
+
+Usuarios: 
+1) admin 
+2) cocina
+3) cliente1 
+4) cliente2
+Pertenece a un grupo del panel admin:
+1) No
+2) Si (Cocina)
+3) No
+4) No
+Privilegios:
+1) Si (Staff, Superusuario)
+2) Si (Solamente Staff)
+3) No (Activo, Solo visualización del catalogo)
+4) No (Activo, Solo visualización del catalogo)
+
+# Rutas de la API
+Tabla con todas las rutas de la API (A través de Thunder Client)
+
+Primero elegir el metodo, luego pegar el enlace: https://pythonanywhere.com/(ruta)/
+Si se requiere token ir a Auth en Bearer, se pega el código "access" obtenido.
+
+| Método| Ruta                |Token | Descripción 
+
+| GET  | /api/lineas/          | No  |  lista las líneas de la pasteleria
+| GET  | /api/productos/       | No |  Productos disponibles
+| GET  | /api/productos/<id>/  | No | Detalle de un producto
+| POST | /api/token/           | No | Entrega access y refresh |
+| POST | /api/token/refresh/   | No | Renueva el access |
+| GET  | /api/encargos/        | Sí | Lista los encargos propios de cada usuario a través del token |
+| GET  | /api/encargos/<id>/   | Sí | Detalle de un encargo propio  |
+| POST | /api/encargos/        | Sí | Crea un encargo (dueño tomado del token) |
+| PATCH | /api/productos/<id>/ | Sí | solo el staff | Modifica precio, stock o disponible |
+
+
+# Ejemplo de petición en Thunder Client (Crear un encargo)
+
+1) Obtener token desde Thunder Client:
+    Método: POST
+    Enlace: https://sebas28290.pythonanywhere.com/api/token/
+
+Agregar nombre de usuario y contraseña:
+     
+       "username": "cliente1",
+       "password": "Inacap.2026"
+     
+2) Crear encargo autenticado:
+    Método: POST
+    Enlace: https://sebas28290.pythonanywhere.com/api/encargos
+    Ir a Auth en Bearer  Pegar el código "access" obtenido en el paso anterior (Dura 30 minutos)
+
+En Thunder Client Ir a Body, formato JSON (pegar de esta manera si no da errores):
+Elegir id del producto disponible (1-6), fecha de retiro ("2026-12-20") y la cantidad: (2)
+
+{
+"producto": 1, 
+"fecha_retiro": "2026-12-20",
+"cantidad_unidades": 2
+}
