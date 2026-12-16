@@ -17,7 +17,13 @@ class ProductoSerializer(serializers.ModelSerializer):
         model = Producto
         fields = ['id', 'linea', 'nombre', 'precio', 'cantidad_porciones',
                   'apto_celiaco', 'stock', 'agotado', 'imagen', 'disponible']
+        read_only_fields = ['nombre', 'cantidad_porciones', 'apto_celiaco']
 
+        def validate_stock(self, value):
+            if value < 0:
+                raise serializers.ValidationError('El stock no puede ser negativo.')
+            return value
+    
     def get_agotado(self, obj):
         return obj.stock <= 0
 
@@ -39,7 +45,7 @@ class EncargoSerializer(serializers.ModelSerializer):
                   'cantidad_unidades', 'fecha_hora_encargo']
         read_only_fields = ['codigo', 'nombre_cliente', 'correo_cliente',
                             'fecha_hora_encargo']
-
+        
     def validate_cantidad_unidades(self, value):
         if value < 1 or value > 3:
             raise serializers.ValidationError('La cantidad debe estar entre 1 y 3.')

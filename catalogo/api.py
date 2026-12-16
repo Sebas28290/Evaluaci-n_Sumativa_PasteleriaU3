@@ -10,20 +10,32 @@ class LineaViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.AllowAny]
 
 
-class ProductoViewSet(viewsets.ReadOnlyModelViewSet):
-
+class ProductoViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.UpdateModelMixin, viewsets.GenericViewSet):
     serializer_class = ProductoSerializer
-    permission_classes = [permissions.AllowAny]
+    http_method_names = ['get', 'patch', 'head', 'options']
+
+    def get_permissions(self):
+        if self.request.method == 'PATCH':
+            return [permissions.IsAdminUser()]
+        
+        return [permissions.AllowAny()]
 
     def get_queryset(self):
-        productos = Producto.objects.filter(disponible=True).order_by('id')
+        if self.request.user.is_staff:
+            productos = Producto.objects.all()
+
+        else:
+            productos = Producto.objects.filter(disponible=True)
         linea = self.request.query_params.get('linea')
         buscar = self.request.query_params.get('buscar')
+
         if linea:
             productos = productos.filter(linea_id=linea)
+
         if buscar:
             productos = productos.filter(nombre__icontains=buscar)
-        return productos
+
+        return productos.order_by('id')
 
 
 class EncargoViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.CreateModelMixin, viewsets.GenericViewSet):
