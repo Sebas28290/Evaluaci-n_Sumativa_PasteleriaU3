@@ -23,3 +23,24 @@ Panel de admin: Todo lo realizado en admin.py fue realizado por parte mia el lis
 
 Vistas: Las funciones de inicio catalogo y detalle producto, el filtrado de la función de inicio, la función de detalle producto el manejo de errores 404, control y descuento de stock y comprobante de encargo.
 
+
+Prueba Sumativa - Unidad 4: Desarrollo de API REST
+
+
+
+Asistente de IA (Gemini): Utilizado como guía de apoyo y consultas durante el desarrollo del proyecto en Django
+Con apoyo de IA
+
+Serializers y Vistas de API: Consulta sobre la sintaxis de Django REST Framework (ModelSerializer, las diferentes vistas y permisos de acceso) como guía base para transformar los modelos (Linea, Producto, Encargo) a formato JSON y manejar las respuestas HTTP, en lo cual todo lo verificaba de manera manual ante errores.
+
+Apoyo en endpoints: Orientación en la estructura de los métodos (GET, POST, PATCH), validación de permisos para usuarios staff y vinculación del usuario autenticado en los encargos. Cada bloque fue agregado manualmente al proyecto, revisando y probando su funcionamiento paso a paso.
+
+Desarrollado por el estudiante:
+
+Configuración del entorno y dependencias: Instalación de djangorestframework y djangorestframework-simplejwt, actualización del archivo requirements.txt, configuración de instalación de apps, el rest_framework y simple_jwt en settings.py, además de la creación del archivo gitignore y la redacción del README.md.
+
+Rutas de la API: Creación y organización de las rutas en urls bajo el uso de /api/ para conectar los endpoints de productos, líneas, encargos y el uso de tokens JWT como (/api/token/ y /api/token/refresh/).
+
+• Comprensión y el agregado de código: La revisión, adaptación y comprensión de la lógica utilizada en los serializers y API, junto a las vistas agregadas, aplicando los comandos y estructuras vistas en la asignatura (como el uso de fields, read_only_fields, validaciones personalizadas, consultas con el ORM de Django y listas en las respuestas JSON)
+
+• Pruebas y la agregación de datos: Todo lo implmentación de datos fue realizada completamente por mi y también revisión de pruebas ante cada funcionalidad y las consultas a todos los endpoints (GET, POST, PATCH) mediante Thunder Client utilizando los tokens al pedirselos a la api/token, y también la verificaciones de restricciones por acceso según el rol y actualización de registros (usuarios, productos, encargos)
